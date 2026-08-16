@@ -1,0 +1,349 @@
+/* ================================
+   GLOBAL
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+    background: linear-gradient(135deg, #eef6ff, #dbeafe);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f2937;
+}
+
+
+/* ================================
+   MAIN CONTAINER / BOX
+================================ */
+
+.login-box {
+    width: min(92%, 900px);
+    margin: 50px auto;
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.10);
+
+    text-align: center;
+}
+
+
+/* Smaller forms like Login/Register */
+
+.login-box form {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+
+/* ================================
+   HEADINGS
+================================ */
+
+h1 {
+    margin-top: 0;
+    color: #0f172a;
+    font-size: 28px;
+}
+
+h2 {
+    color: #111827;
+    margin-top: 10px;
+}
+
+h3 {
+    color: #1e3a8a;
+}
+
+
+/* ================================
+   INPUTS
+================================ */
+
+input,
+textarea,
+select {
+    width: 100%;
+    max-width: 500px;
+
+    padding: 12px 14px;
+    margin: 6px 0;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #111827;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #007bff;
+
+    box-shadow:
+        0 0 0 3px rgba(0, 123, 255, 0.12);
+}
+
+
+/* ================================
+   BUTTONS
+================================ */
+
+button {
+    width: auto;
+    min-width: 130px;
+
+    padding: 11px 18px;
+    margin: 4px;
+
+    background: #007bff;
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        background 0.2s,
+        transform 0.15s,
+        box-shadow 0.2s;
+}
+
+button:hover {
+    background: #0056b3;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 12px rgba(0, 86, 179, 0.20);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+/* ================================
+   LINKS
+================================ */
+
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* ================================
+   TABLE
+================================ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+    margin-top: 15px;
+
+    background: white;
+
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #0d6efd;
+    color: white;
+
+    padding: 12px 8px;
+
+    font-size: 14px;
+}
+
+td {
+    padding: 10px 8px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+
+/* Buttons inside table */
+
+td button {
+    min-width: 90px;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+
+/* ================================
+   REMINDER BOX
+================================ */
+
+.login-box p {
+    line-height: 1.5;
+}
+
+
+/* ================================
+   HORIZONTAL RULE
+================================ */
+
+hr {
+    border: 0;
+    border-top: 1px solid #e5e7eb;
+    margin: 25px 0;
+}
+
+
+/* ================================
+   FILE UPLOAD
+================================ */
+
+input[type="file"] {
+    padding: 10px;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+
+/* ================================
+   TEXTAREA
+================================ */
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+
+/* ================================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .login-box {
+        width: 100%;
+        margin: 20px auto;
+        padding: 20px 15px;
+
+        border-radius: 14px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    h3 {
+        font-size: 18px;
+    }
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        min-height: 44px;
+        margin: 5px 0;
+
+        font-size: 14px;
+    }
+
+    /* Table becomes scrollable on phone */
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 9px 10px;
+    }
+
+    td button {
+        width: auto;
+        min-width: 90px;
+    }
+}
+
+
+/* ================================
+   SMALL PHONES
+================================ */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 6px;
+    }
+
+    .login-box {
+        margin: 10px auto;
+        padding: 18px 12px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    button {
+        font-size: 13px;
+    }
+
+    td,
+    th {
+        font-size: 12px;
+    }
+}
