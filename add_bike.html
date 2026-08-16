@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Bike</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="login-box">
+
+    <h2>🏍 Add Bike</h2>
+
+    <form action="/add_bike" method="POST">
+
+        <input type="text" name="bike_name" placeholder="Bike Name" required><br><br>
+
+        <input type="text" name="model" placeholder="Bike Model" required><br><br>
+
+        <label>Last Service Date</label><br>
+        <input type="date" name="last_service" required><br><br>
+
+        <label>Next Service Date</label><br>
+        <input type="date" name="next_service" required><br><br>
+
+        <label>Insurance Expiry</label><br>
+        <input type="date" name="insurance_expiry" required><br><br>
+
+        <label>PUC Expiry</label><br>
+        <input type="date" name="puc_expiry" required><br><br>
+
+        <label>Battery Change Date</label><br>
+        <input type="date" name="battery_change" required><br><br>
+
+        <label>Tyre Change Date</label><br>
+        <input type="date" name="tyre_change" required><br><br>
+
+        <label>Current Kilometer</label><br>
+        <input type="number" name="current_km" placeholder="Current KM" required><br><br>
+
+        <label>Next Service Kilometer</label><br>
+        <input type="number" name="next_service_km" placeholder="Next Service KM" required><br><br>
+
+        <label>Average Daily KM</label><br>
+        <input type="number" name="avg_daily_km" placeholder="Average Daily KM" required><br><br>
+
+        <button type="submit">Save Bike</button>
+
+    </form>
+
+    <br>
+
+    <a href="/dashboard">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Service History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="login-box">
+
+<h2>🛠 Service History</h2>
+
+{% if records %}
+
+<table border="1" cellpadding="10">
+
+<tr>
+<th>Service Date</th>
+<th>Kilometer</th>
+<th>Cost</th>
+<th>Notes</th>
+</tr>
+
+{% for record in records %}
+
+<tr>
+<td>{{ record.service_date }}</td>
+<td>{{ record.kilometer }}</td>
+<td>₹ {{ record.service_cost }}</td>
+<td>{{ record.notes }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No Service Record Found.</p>
+
+{% endif %}
+
+<br>
+
+<a href="/dashboard">
+<button>Back</button>
+</a>
+
+</div>
+
+</body>
+</html>

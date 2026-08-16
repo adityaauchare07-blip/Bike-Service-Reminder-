@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nearest Service Center</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h2>📍 Nearest Bike Service Center</h2>
+
+    <p id="status">
+        Getting your location...
+    </p>
+
+    <button onclick="findServiceCenter()">
+        🔍 Find Nearest Service Center
+    </button>
+
+    <br><br>
+
+    <a href="/dashboard">
+        <button type="button">⬅ Back to Dashboard</button>
+    </a>
+
+</div>
+
+<script>
+
+function findServiceCenter() {
+
+    const status = document.getElementById("status");
+
+    if (!navigator.geolocation) {
+
+        status.innerHTML =
+            "❌ Your browser does not support location.";
+
+        return;
+    }
+
+    status.innerHTML =
+        "📍 Getting your current location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            status.innerHTML =
+                "✅ Location found! Opening nearby service centers...";
+
+            const mapUrl =
+                "https://www.google.com/maps/search/?api=1&query=bike+service+center+near+" +
+                latitude + "," + longitude;
+
+            window.open(mapUrl, "_blank");
+        },
+
+        function(error) {
+
+            status.innerHTML =
+                "❌ Location permission denied. Please allow location access.";
+        }
+    );
+}
+
+</script>
+
+</body>
+</html>

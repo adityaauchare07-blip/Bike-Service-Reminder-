@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Service Record</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="login-box">
+
+    <h2>🛠 Add Service Record</h2>
+
+    <form action="/add_service/{{ bike_id }}" method="POST" enctype="multipart/form-data">
+
+        <label>Service Date</label><br>
+        <input type="date" name="service_date" required><br><br>
+
+        <label>Kilometer Reading</label><br>
+        <input type="number" name="kilometer" placeholder="Enter KM" required><br><br>
+
+        <label>Service Cost (₹)</label><br>
+        <input type="number" name="service_cost" placeholder="Enter Cost" required><br><br>
+
+        <label>Notes</label><br>
+        <textarea name="notes" rows="4" cols="30" placeholder="Example: Engine Oil Changed"></textarea><br><br>
+
+        <!-- OCR Bill Upload -->
+        <label>Upload Service Bill</label><br>
+        <input type="file" name="bill_image" accept="image/*"><br><br>
+
+        <button type="submit">Save Service Record</button>
+
+    </form>
+
+    <br>
+
+    <a href="/dashboard">
+        <button>Back to Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+</html>

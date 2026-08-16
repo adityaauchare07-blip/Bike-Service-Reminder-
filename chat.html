@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bike Emergency Help</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h2>🆘 Bike Emergency Help</h2>
+
+    <p>
+        Is there any problem in the Bike
+        Dont worry will help you out 
+        Please Desribe your problem 
+    </p>
+
+    <form method="POST">
+
+        <textarea
+            name="message"
+            rows="5"
+            placeholder="Whats the issue in the bike "
+            required></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            💬 Get Temporary Solution
+        </button>
+
+    </form>
+
+    {% if response %}
+
+    <div style="
+        background:#e8f5e9;
+        padding:15px;
+        margin-top:20px;
+        border-radius:10px;
+        border:1px solid green;
+        text-align:left;
+    ">
+
+        <strong>🤖 Suggested Solution:</strong>
+
+        <p>{{ response }}</p>
+
+    </div>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/dashboard">
+        <button type="button">
+            ⬅ Back to Dashboard
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>

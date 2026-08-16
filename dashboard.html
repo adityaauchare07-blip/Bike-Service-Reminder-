@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="login-box">
+
+
+    <h1>🏍 Bike Service Reminder Dashboard</h1>
+
+    <br>
+
+    <a href="/profile">
+    <button>👤 My Profile</button>
+    </a>
+
+    <a href="/add_bike">
+        <button>Add Bike</button>
+    </a>
+
+    <a href="/chat">
+    <button>💬 Emergency Help</button>
+    </a>
+
+    <a href="/nearest_service">
+        <button>📍 Nearest Service Center</button>
+    </a>
+
+    <a href="/logout">
+        <button>Logout</button>
+    </a>
+
+    <br><br>
+
+    <h2>🔔 Reminders</h2>
+
+    {% if reminders %}
+
+    <div style="background:#fff3cd;padding:15px;border-radius:10px;border:1px solid orange;text-align:left;">
+
+        {% for reminder in reminders %}
+
+            <p>{{ reminder }}</p>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <p style="color:green;">✅ No reminders.</p>
+
+    {% endif %}
+
+    <br>
+
+    <h2>My Bikes</h2>
+
+    {% if bikes %}
+
+    <table border="1" cellpadding="8" cellspacing="0" style="width:100%;">
+
+        <tr>
+            <th>Bike</th>
+            <th>Model</th>
+            <th>Current KM</th>
+            <th>Next Service KM</th>
+            <th>Last Service</th>
+            <th>Next Service</th>
+            <th>Action</th>
+        </tr>
+
+        {% for bike in bikes %}
+
+        <tr>
+
+            <td>{{ bike.bike_name }}</td>
+
+            <td>{{ bike.model }}</td>
+
+            <td>{{ bike.current_km }}</td>
+
+            <td>{{ bike.next_service_km }}</td>
+
+            <td>{{ bike.last_service }}</td>
+
+            <td>{{ bike.next_service }}</td>
+
+            <td>
+
+                <a href="/edit_bike/{{ bike.id }}">
+                    <button>Edit</button>
+                </a>
+
+                <a href="/delete_bike/{{ bike.id }}">
+                    <button onclick="return confirm('Delete this bike?')">
+                        Delete
+                    </button>
+                </a>
+
+                <br><br>
+
+                <a href="/add_service/{{ bike.id }}">
+                    <button>Add Service</button>
+                </a>
+
+                <a href="/service_history/{{ bike.id }}">
+                    <button>History</button>
+                </a>
+
+                <br><br>
+
+                <a href="/expense/{{ bike.id }}">
+                    <button>Expense</button>
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+            
+
+    </table>
+
+    <br>
+
+    <a href="/download_report">
+        <button>📄 Download PDF Report</button>
+    </a>
+    {% else %}
+
+    <p>No Bikes Added Yet.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

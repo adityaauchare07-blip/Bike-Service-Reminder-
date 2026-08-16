@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="login-box">
+
+    <h1>💰 Expense Tracker</h1>
+
+    <br>
+
+    <table border="1" cellpadding="12" style="width:100%;">
+
+        <tr>
+            <th>Total Maintenance Expense</th>
+            <td style="color:green;">
+                ₹ {{ expense.total_expense }}
+            </td>
+        </tr>
+
+        <tr>
+            <th>Total Services</th>
+            <td>
+                {{ expense.total_services }}
+            </td>
+        </tr>
+
+        <tr>
+            <th>Last Service Date</th>
+            <td>
+                {{ expense.last_service }}
+            </td>
+        </tr>
+
+    </table>
+
+    <br><br>
+
+    <a href="/dashboard">
+        <button>Back to Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+</html>

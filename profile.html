@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>My Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h2>👤 My Profile</h2>
+
+    <br>
+
+    <form method="POST">
+
+        <label>Full Name</label><br>
+        <input type="text"
+               name="full_name"
+               value="{{ user.full_name }}"
+               required>
+
+        <br><br>
+
+        <label>Email</label><br>
+        <input type="email"
+               value="{{ user.email }}"
+               readonly>
+
+        <br><br>
+
+        <label>Mobile Number</label><br>
+        <input type="text"
+               name="mobile"
+               value="{{ user.mobile }}"
+               required>
+
+        <br><br>
+
+        <hr>
+
+<h3>🏍️ My Bike Summary</h3>
+<hr>
+
+<h3>💰 Expense Summary</h3>
+
+<p>
+    <strong>Total Services:</strong>
+    {{ expense_summary.total_services }}
+</p>
+
+<p>
+    <strong>Total Maintenance Expense:</strong>
+    ₹{{ expense_summary.total_expense }}
+</p>
+
+<p>
+    <strong>Last Service:</strong>
+    {{ expense_summary.last_service or "No service record yet" }}
+</p>
+
+        <button type="submit">
+            💾 Update Profile
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/dashboard">
+        <button type="button">
+            ⬅ Back to Dashboard
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>

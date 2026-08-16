@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Bike Service Reminder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="login-box">
+    <h2>🏍 Bike Service Reminder</h2>
+    <h3>Create Account</h3>
+
+    <form action="/register" method="POST">
+
+        <input type="text" name="full_name" placeholder="Full Name" required><br><br>
+
+        <input type="email" name="email" placeholder="Email Address" required><br><br>
+
+        <input type="text" name="mobile" placeholder="Mobile Number" required><br><br>
+
+        <input type="password" name="password" placeholder="Password" required><br><br>
+
+        <input type="password" name="confirm_password" placeholder="Confirm Password" required><br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p>Already have an account?
+        <a href="/">Login</a>
+    </p>
+
+</div>
+
+</body>
+</html>
